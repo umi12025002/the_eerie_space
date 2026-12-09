@@ -1028,8 +1028,11 @@ font-size: 14px;
         flex: 1;
         min-width: 0;
     }
+
   .footer-all { flex-wrap: nowrap; gap: 10%; }
-  .footer-title { width: auto; margin-right: 50%; }
+
+.footer-1,.footer-2{width: 20%;}
+
       /* リミナルスペース PC */
   .liminal-MV { margin-top: 100px; }
   .liminal-MV h2 { font-size: 36px; }
