@@ -7,7 +7,7 @@ $(function() {
         {
             title: "JEFF THE KILLER",
             keywords: "ジェフザキラー クリーピーパスタ creepypasta 怪談",
-            url: "creepypasta/jeff-the-killer.html"
+            url: "creepypasta/jeff.html"
         },
 
         {
@@ -31,7 +31,7 @@ $(function() {
         {
             title: "JOHN TITOR",
             keywords: "ジョンタイター インターネットミステリー internet mystery タイムトラベル",
-            url: "internet-mystery/john-titor.html"
+            url: "internetmystery/john-titor.html"
         },
 
         {
@@ -50,15 +50,16 @@ $(function() {
             url: "UNRECORD/index.html"
         },
         {
-            title: "INTERSECTION",
-            keywords: "INTERSECTION intersection 交差点  インターセクション",
-            url: "INTERSECTION/index.html"
+            title: "CONNECTION",
+            keywords: "CONNECTION intersection 接続  コネクション",
+            url: "CONNECTION/index.html"
         },
         {
             title: "THE ENTRANCE",
             keywords: "THE ENTRANCE ENTRANCE  the entrance theentrance 入り口 向こう側  エントランス",
             url: "THE ENTRANCE/index.html"
-        }
+        },
+    
         
     ];
 
