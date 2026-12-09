@@ -38,18 +38,18 @@ $(function(){
  
  
 
-  
 
- <header role="banner">
+  <header role="banner">
+    <!-- SPヘッダー -->
     <div class="SP-head">
         <!-- 黒い固定バー -->
         <div class="fixed-bar"></div>
 
         <!-- 検索 -->
       <div class="search-mb">
-          <form action="../search.html" method="get" class="search-form-5">
+          <form action="../search.html" class="search-form-5">
               <label>
-                  <input type="text" name="q" placeholder="キーワードを入力">
+                  <input type="text" placeholder="キーワードを入力">
               </label>
               <button type="submit" aria-label="検索"></button>
           </form>
@@ -72,38 +72,62 @@ $(function(){
           </ul>
         </nav>
     </div>
+    <!-- SP用MV -->
    
-<!-- PC通常ヘッダー -->
-  <div class="normal-head">
-    <div class="normal-head-logo">
-      <a href="../index.html"> <img src="../img/eerie_logo_header 1.png" width="84" height="65"></a>
+<div class="secret-visual-mb">
+    <a href="../index.html">
+        <img src="../img/The eerie space.png" class="secret-logo-img">
+
+        <div class="secret-visual-main">
+            <img src="../img/ending-sp.png" class="secret-size-img">
+            <div class="secret-glitch-img secret-glitch-sp"></div>
+        </div>
+    </a>
+</div>
+     <!-- PC用MV --><!-- PCのヘッダー -->
+    
+<div class="secret-visual-pc">
+    <div class="secret-visual-main">
+        <img src="../img/ending.png" class="secret-size-img">
+        <div class="secret-glitch-img secret-glitch-pc"></div>
     </div>
-    <nav>
-          <ul>
-           <li> <a href="../index.html">HOME</a></li>
-            <li><a href="../creepypasta/index.html">CREEPYPASTA</a></li>
-            <li><a href="../liminal/index.html">LIMINALSPACE</a></li>
-            <li><a href="../analog/index.html">ANALOGHORROR</a></li>
-            <li><a href="../internetmystery/index.html">INTERNETMYSTERY</a></li>
-          </ul>
-    </nav>
-     <div class="fixed-search">
+
+    <div class="logo-pc">
+        <!-- ここに既存のロゴやナビゲーションを残す -->
+         <img src="../img/eerie_logo_sin 1.png" class="logo-img-pc" width="109" height="242">
+
+        <div class="fixed-search">
           <form action="../search.html" method="get">
             <input type="text" name="q" placeholder="SEARCH">
             <button type="submit">⌕</button>
           </form>
-     </div>
-  </div>
-  <!-- スクロールで表示するヘッダー -->
+        </div>
+
+
+        <nav>
+          <ul class="drawer-menu-pc">
+            <li><a class="drawer-menu-item-pc" href="../index.html">HOME</a></li>
+            <li><a class="drawer-menu-item-pc" href="../creepypasta/index.html">CREEPYPASTA</a></li>
+            <li><a class="drawer-menu-item-pc" href="../liminal/index.html">LIMINAL SPACE</a></li>
+              <li><a class="drawer-menu-item-pc" href="../analog/index.html">ANALOG HORROR</a></li>
+              <li><a class="drawer-menu-item-pc" href="../internetmystery/index.html">INTERNET MYSTERY</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    </div>
+</div>
+        
+    <!-- スクロールで表示するヘッダー -->
     <div id="fixed-header">
      
         <nav>
           <ul>
            <li> <a href="../index.html">HOME</a></li>
             <li><a href="../creepypasta/index.html">CREEPYPASTA</a></li>
-            <li><a href="../liminal/index.html">LIMINAL　SPACE</a></li>
-            <li><a href="../analog/index.html">ANALOG　HORROR</a></li>
-            <li><a href="../internetmystery/index.html">INTERNET　MYSTERY</a></li>
+            <li><a href="../liminal/index.html">LIMINAL SPACE</a></li>
+            <li><a href="../analog/index.html">ANALOG HORROR</a></li>
+            <li><a href="../internetmystery/index.html">INTERNET MYSTERY</a></li>
           </ul>
         </nav>
          <div class="fixed-search">
@@ -114,9 +138,6 @@ $(function(){
         </div>
 
     </div>
-
-
-
 
     
    

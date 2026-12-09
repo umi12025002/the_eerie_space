@@ -3,7 +3,7 @@
 
 img{max-width: 100%;height:auto;}
 
-p,h1,h2,h3,h4,li {
+p,h1,h2,h3,h4,li ,a,div{
   font-family: "DotGothic16", sans-serif;
   font-weight: 400;
   font-style: normal;
@@ -493,6 +493,61 @@ footer {
 }
 
 /* ARG */
+/* 繰り返しグリッチ（リンクなどの短い文字用） */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: #eb3b26;
+  animation: gt-main 3s steps(1) infinite;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch-text::before { color: #00FF43; animation: gt-a 3s steps(1) infinite; }
+.glitch-text::after  { color: #F8FFF7; animation: gt-b 3s steps(1) infinite; }
+
+/* ホバーすると連続で走る */
+.glitch-text:hover,
+.glitch-text:hover::before,
+.glitch-text:hover::after {
+  animation-duration: 0.45s;
+}
+
+/* 最初の15%だけ乱れて、残りは静止 */
+@keyframes gt-main {
+  0%       { transform: translate(-3px, 1px) skewX(8deg); }
+  4%       { transform: translate(3px, -1px); }
+  8%       { transform: translate(-2px, 0) skewX(-6deg); }
+  12%      { transform: translate(2px, 1px); }
+  15%,100% { transform: none; }
+}
+@keyframes gt-a {
+  0%       { opacity: 1; clip-path: inset(0 0 70% 0);  transform: translate(-5px, 0); }
+  4%       { clip-path: inset(40% 0 30% 0); transform: translate(5px, 0); }
+  8%       { clip-path: inset(70% 0 0 0);   transform: translate(-4px, 0); }
+  12%      { clip-path: inset(10% 0 60% 0); transform: translate(4px, 0); }
+  15%,100% { opacity: 0; clip-path: inset(0); transform: none; }
+}
+@keyframes gt-b {
+  0%       { opacity: 1; clip-path: inset(60% 0 10% 0); transform: translate(5px, 0); }
+  4%       { clip-path: inset(10% 0 70% 0); transform: translate(-5px, 0); }
+  8%       { clip-path: inset(30% 0 40% 0); transform: translate(4px, 0); }
+  12%      { clip-path: inset(80% 0 0 0);   transform: translate(-3px, 0); }
+  15%,100% { opacity: 0; clip-path: inset(0); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text,
+  .glitch-text::before,
+  .glitch-text::after { animation: none; }
+}
 /* 鍵付きページ */
 .lock {
   min-height: 60vh;
@@ -759,6 +814,7 @@ align-items: center;
     display: flex;
     flex-direction: column;
     align-items:center;
+    justify-content: center;
     gap: 30px;
     margin-top: 100px;
     h2{font-size: 24px;
@@ -777,6 +833,7 @@ align-items: center;
     margin: 60px 0 200px 0;
 }
 .creepy-topic{
+    width: 90%;
     border: 1px solid #00FF43;
     display: flex;
      flex-direction: column;
@@ -875,6 +932,78 @@ display: none;
 }
 .analog-youtube-sp iframe {
     max-width: 100%;
+}
+
+/* =========================
+   VHS風エフェクト
+========================= */
+
+/* 走査線 + 周辺減光 + 微かなちらつき */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+  animation: vhs-flicker 0.15s steps(2) infinite;
+}
+
+@keyframes vhs-flicker {
+  0%   { opacity: 0.9; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.85; }
+}
+
+/* 上から下へ流れるトラッキングノイズの帯 */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 140px;
+  z-index: 9991;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(248, 255, 247, 0.07) 45%,
+    rgba(0, 255, 67, 0.05) 55%,
+    transparent
+  );
+  transform: translateY(-140px);
+  animation: vhs-track 8s linear infinite;
+}
+
+@keyframes vhs-track {
+  from { transform: translateY(-140px); }
+  to   { transform: translateY(100vh); }
+}
+
+/* 文字の色ずれ（赤とシアンを左右に少し） */
+h1, h2, h3, h4, p, li {
+  text-shadow: 1px 0 rgba(255, 40, 60, 0.5),
+              -1px 0 rgba(0, 220, 255, 0.4);
+}
+
+/* 画像を少しくすませる */
+img {
+  filter: saturate(0.85) contrast(1.05);
+}
+
+/* 動きが苦手な人向け */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { animation: none; }
 }
 
 /* PC版 */
