@@ -362,22 +362,24 @@ box-shadow: inset 3px 3px 0 2px #F8FFF7,
 }
 
 /* フッター */
-
 .footer-all{
     padding: 50px 5%;
-    h2{font-size:  22px; 
-        color:#00FF43 ;}
-       h4, p{font-size: 12px;
-   color: #eb3b26;}
-   h3{font-size:  14px; 
-        color:#00FF43}
+    box-sizing: border-box;
     border-top: 1px solid #00FF43;
     display: flex;
-    gap: 10%;
+    flex-wrap: wrap;          /* 入りきらなければ折り返す */
+    gap: 30px 10%;
+    h2{font-size:  22px; 
+        color:#00FF43 ;}
+    h4, p{font-size: 12px;
+        color: #eb3b26;}
+    h3{font-size:  14px; 
+        color:#00FF43}
 }
 .footer-title{
- h4{margin: 20px 0 40px 0 ;}
-   margin-right:50%;
+    width: 100%;              /* スマホではタイトルが1行目 */
+    margin-right: 0;
+    h4{margin: 20px 0 40px 0 ;}
 }
 
 /* リミナルスペース */
@@ -1026,7 +1028,8 @@ font-size: 14px;
         flex: 1;
         min-width: 0;
     }
-
+  .footer-all { flex-wrap: nowrap; gap: 10%; }
+  .footer-title { width: auto; margin-right: 50%; }
       /* リミナルスペース PC */
   .liminal-MV { margin-top: 100px; }
   .liminal-MV h2 { font-size: 36px; }
