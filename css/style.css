@@ -469,7 +469,7 @@ box-shadow: inset 3px 3px 0 2px #F8FFF7,
 }
 
 .bg-3 {
-    background-image: url("../img/R999.png");
+    background-image: url("../img/Rectangle 5555.png");
 }
 
 /* ヘッダーを前面に */
@@ -715,6 +715,15 @@ align-items: center;
 }
 
 .secret-glitch-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.secret-glitch-img2 {
     position: absolute;
     inset: 0;
     width: 100%;
